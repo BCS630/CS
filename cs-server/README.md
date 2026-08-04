@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cosmos Housing Society Portal
 
-## Getting Started
+A Next.js app with MongoDB-backed admin login, PDF document storage, and access-level user management.
 
-First, run the development server:
+## Features
+
+- Admin login with seeded initial credentials
+- Forced password change on first admin login
+- PDF upload and document library
+- MongoDB GridFS storage for PDFs
+- User creation with access levels
+- Document visibility based on access level
+
+## Initial admin login
+
+- Username: `AdminUser`
+- Password: `AdminPassWord`
+
+The first admin login must create a new password.
+
+## Environment variables
+
+Create a `.env.local` file in the project root with:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+MONGODB_URI="your-mongodb-connection-string"
+MONGODB_DB="cs_server"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`MONGODB_DB` is optional. If omitted, the app uses `cs_server`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Access levels
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Access levels run from 1 to 10
+- Higher numbers can view documents created for lower levels
+- Admins always have full access
 
-## Learn More
+## Development
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- PDFs are stored in MongoDB GridFS
+- User passwords are hashed before storage
+- Sessions are stored in MongoDB and protected with HTTP-only cookies
